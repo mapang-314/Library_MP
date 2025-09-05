@@ -1,0 +1,17 @@
+select
+  seller_country,
+  sum(gmv) as gmv,
+sum(CERTIFIED_REFURBISHED_GMV) as CERTIFIED_REFURBISHED_GMV,
+sum(SELLER_REFURBISHED_GMV) as SELLER_REFURBISHED_GMV
+from
+    P_MOSS_REPORTING_T.GSD_DASHBOARD_DATA_weekly
+where
+  seller_country in ('UK','US','DE')
+  and cal_year = 2024
+  and cal_qtr = 03
+  and seller_segment = '1:Enterprise'
+  and seller_dominant_vertical in ('Electronics','Home & Garden','Lifestyle')
+  group by 1
+  order by 1, 2 desc
+
+# FC filters not applied here
